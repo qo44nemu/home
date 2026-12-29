@@ -564,12 +564,12 @@ main {
 }
 
 .settings-summary::before {
-  content: "â–¸ ";
+  content: "▸ ";
   color: var(--muted);
 }
 
 .settings-card[open] .settings-summary::before {
-  content: "â–¾ ";
+  content: "▾ ";
 }
 
 .settings-card[open] .settings-summary {
