@@ -1,0 +1,67 @@
+{
+  "source": "https://www.holzgarten.restaurant/wochenkarte",
+  "updated": "2026-12-29",
+  "title": "Karte ab 21.12.",
+  "items": [
+    {
+      "name": "FOCACCIA (Arnd Erbel, Freibäcker)",
+      "ingredients": "Aubergine – Taleggio – Basilikumöl",
+      "price": "11 €"
+    },
+    {
+      "name": "Labneh traditionale",
+      "ingredients": "Tomate – Basilikum – Petersilie – Dinkelbaguette",
+      "price": "12 €"
+    },
+    {
+      "name": "Gebratener Rosenkohl",
+      "ingredients": "Mandarine – Ingwer – Chili – Koriander",
+      "price": "16 €"
+    },
+    {
+      "name": "Blutorange",
+      "ingredients": "Fenchel – Olive – Granatapfel – Kapern – handfilitierte Sardelle",
+      "price": "17 €"
+    },
+    {
+      "name": "Gebratene Kräuterpilze",
+      "ingredients": "Schwarzkohl – Cannellinicreme – Salbei – Pinienkerne",
+      "price": "18 €"
+    },
+    {
+      "name": "handgeschnittenes Rinder-Tatar",
+      "ingredients": "Eigelb – Kapernapfel – Röstbrot",
+      "price": "24 €"
+    },
+    {
+      "name": "Pikante Troffiette",
+      "ingredients": "rotes Thai-Curry – Kokos – Pak Choi – Möhre – Cherry-Tomate – Kaffir – Koriander",
+      "price": "21 €"
+    },
+    {
+      "name": "Kabeljau-Loin",
+      "ingredients": "Blumenkohl-Püree – wilder Blumenkohl – Haselnuss – Bimi",
+      "price": "42 €"
+    },
+    {
+      "name": "Rinderfilet",
+      "ingredients": "Parmesan-Kartoffel-Püree – Morchel-Jus – Romanesco",
+      "price": "45 €"
+    },
+    {
+      "name": "Käseteller Affineur Waltmann",
+      "ingredients": "hausgemachter Birnensenf – marinierte Oliven – Brot",
+      "price": "19 €"
+    },
+    {
+      "name": "Holzgarten Weihnachts-Cheesecake",
+      "ingredients": "Joghurt – Ziegenfrischkäse – weiße Schokolade – Spekulatius –Honig",
+      "price": "12 €"
+    },
+    {
+      "name": "Hausgemachte Cantuccini",
+      "ingredients": "",
+      "price": "2,50 €"
+    }
+  ]
+}

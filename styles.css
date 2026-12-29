@@ -646,6 +646,36 @@ main {
   min-width: 0;
 }
 
+.menu-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.menu-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-item-name {
+  font-weight: 600;
+}
+
+.menu-item-price {
+  flex: 0 0 auto;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-item-desc {
+  margin-top: 2px;
+  font-size: 0.92rem;
+}
+
 .status-list li {
   display: flex;
   align-items: flex-start;

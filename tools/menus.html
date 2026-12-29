@@ -59,6 +59,16 @@
           </article>
         </div>
       </section>
+
+      <section class="section" aria-labelledby="holz-menu-heading">
+        <div class="section-head">
+          <h2 id="holz-menu-heading">Holzgarten menu</h2>
+          <p class="muted" id="holz-menu-meta">Loading…</p>
+        </div>
+        <div class="card">
+          <ul class="menu-items" id="holz-menu-items"></ul>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -144,6 +154,63 @@
 
       var year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
+    })();
+
+    (function () {
+      var list = document.getElementById('holz-menu-items');
+      var meta = document.getElementById('holz-menu-meta');
+      var heading = document.getElementById('holz-menu-heading');
+      if (!list || !meta) return;
+
+      fetch('data/holzgarten-menu.json', { cache: 'no-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.items) || !data.items.length) {
+            throw new Error('Empty menu');
+          }
+          if (data.title && heading) {
+            heading.textContent = 'Holzgarten · ' + data.title;
+          }
+          meta.textContent = '';
+          meta.append('Stand: ' + (data.updated || '') + ' · ');
+          var link = document.createElement('a');
+          link.href = data.source || 'https://www.holzgarten.restaurant/wochenkarte';
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Quelle: Holzgarten Wochenkarte ↗';
+          meta.append(link);
+          meta.append(' · Änderungen möglich');
+
+          var frag = document.createDocumentFragment();
+          data.items.forEach(function (item) {
+            var li = document.createElement('li');
+            li.className = 'menu-item';
+            var top = document.createElement('div');
+            top.className = 'menu-item-top';
+            var name = document.createElement('span');
+            name.className = 'menu-item-name';
+            name.textContent = item.name;
+            var price = document.createElement('span');
+            price.className = 'menu-item-price';
+            price.textContent = item.price;
+            top.append(name, price);
+            li.append(top);
+            if (item.ingredients) {
+              var desc = document.createElement('p');
+              desc.className = 'muted menu-item-desc';
+              desc.textContent = item.ingredients;
+              li.append(desc);
+            }
+            frag.append(li);
+          });
+          list.replaceChildren(frag);
+        })
+        .catch(function () {
+          meta.textContent = 'Menu unavailable — please use the official link above.';
+        });
     })();
   </script>
 </body>
