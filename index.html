@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small personal home page.">
+  <title>Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <p class="eyebrow">Welcome</p>
+      <h1>Home</h1>
+      <p class="lead">A small, lightweight personal website.</p>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <p>
+          This is a simple static site built with plain HTML and CSS. It is fast to load,
+          easy to host on GitHub Pages, and light enough to run on a Raspberry Pi Zero 2.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="links-heading">
+        <h2 id="links-heading">Links</h2>
+        <ul class="links">
+          <li><a href="https://github.com/qo44nemu/home">Source on GitHub</a></li>
+          <!-- Add more links here -->
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Notes</h2>
+        <p class="muted">Edit <code>index.html</code> and <code>styles.css</code> to make this your own.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span></p>
+    </footer>
+  </div>
+
+  <script>
+    // Tiny progressive enhancement: keep the footer year current.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
