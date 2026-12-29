@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quick links to current restaurant menus (official sources).">
+  <title>Restaurant menus - Home</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-top">
+        <p class="site-mark"><a href="../index.html">home</a></p>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../projects/">Projects</a>
+            <a class="nav-link is-active" href="./" aria-current="page">Tools</a>
+            <a class="nav-link" href="../notes/">Notes</a>
+          </nav>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span id="theme-toggle-label">Dark mode</span>
+          </button>
+        </div>
+      </div>
+      <a class="back-link" href="./">&larr; Back to tools</a>
+      <p class="eyebrow">Tool</p>
+      <h1>Restaurant menus</h1>
+      <p class="lead">Quick links to the official menu pages. Menus change often, so this page links directly to the source instead of copying their content.</p>
+    </header>
+
+    <main id="content">
+      <section class="section" aria-labelledby="menus-heading">
+        <div class="section-head">
+          <h2 id="menus-heading">Menus</h2>
+          <p class="muted">External links open the restaurant's official website.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <p class="card-label">Erlangen</p>
+            <h3 class="card-title">Holzgarten</h3>
+            <p class="muted">Weekly menu (&ldquo;Wochenkarte&rdquo;) on the official Holzgarten website.</p>
+            <ul class="meta-list">
+              <li><strong>Source:</strong> holzgarten.restaurant</li>
+              <li><strong>Type:</strong> weekly menu</li>
+            </ul>
+            <p class="card-actions">
+              <a class="btn btn-primary menu-link" href="https://www.holzgarten.restaurant/wochenkarte" target="_blank" rel="noopener noreferrer">Open Wochenkarte <span aria-hidden="true">&nearr;</span><span class="visually-hidden">(opens in new tab)</span></a>
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-label">Erlangen</p>
+            <h3 class="card-title">cin cin Bistro &amp; Bar</h3>
+            <p class="muted">Current menu section on the official cin cin website (menu changes weekly).</p>
+            <ul class="meta-list">
+              <li><strong>Source:</strong> cincin-bistro.de</li>
+              <li><strong>Type:</strong> weekly menu / image</li>
+            </ul>
+            <p class="card-actions">
+              <a class="btn btn-primary menu-link" href="https://www.cincin-bistro.de/#h.y3l1xh209oje" target="_blank" rel="noopener noreferrer">Open Speisekarte <span aria-hidden="true">&nearr;</span><span class="visually-hidden">(opens in new tab)</span></a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="about-heading">
+        <div class="section-head">
+          <h2 id="about-heading">About this page</h2>
+        </div>
+        <div class="card card-muted">
+          <ul class="meta-list">
+            <li><strong>Why links only?</strong> The menus belong to the restaurants and change frequently. Linking to the official pages keeps them current and avoids copying or republishing their content.</li>
+            <li><strong>Sources:</strong> <a href="https://www.holzgarten.restaurant/wochenkarte" target="_blank" rel="noopener noreferrer">Holzgarten Wochenkarte</a> and <a href="https://www.cincin-bistro.de/#h.y3l1xh209oje" target="_blank" rel="noopener noreferrer">cin cin Speisekarte</a>.</li>
+            <li><strong>Note:</strong> This is a personal convenience page with no affiliation to the restaurants.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> &middot; <a href="../index.html">Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-toggle-label');
+      var icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
+
+      function readStored() {
+        try {
+          var stored = localStorage.getItem(key);
+          return (stored === 'dark' || stored === 'light') ? stored : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStored(value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+      }
+
+      function systemTheme() {
+        try {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {
+          return 'light';
+        }
+      }
+
+      function effectiveTheme() {
+        return readStored() || systemTheme();
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        syncButton(theme);
+      }
+
+      function syncButton(theme) {
+        var dark = theme === 'dark';
+        if (btn) {
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        }
+        if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+        if (icon) icon.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+      }
+
+      var stored = readStored();
+      if (stored) root.setAttribute('data-theme', stored);
+      syncButton(effectiveTheme());
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+          writeStored(next);
+          applyTheme(next);
+        });
+      }
+
+      try {
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          var onChange = function () {
+            if (!readStored()) {
+              var next = systemTheme();
+              root.removeAttribute('data-theme');
+              syncButton(next);
+            }
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      } catch (e) { /* ignore */ }
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

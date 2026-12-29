@@ -1,4 +1,4 @@
-/* Lightweight, no-build stylesheet */
+﻿/* Lightweight, no-build stylesheet */
 :root {
   color-scheme: light;
   --bg: #f6f7f4;
@@ -564,12 +564,12 @@ main {
 }
 
 .settings-summary::before {
-  content: "▸ ";
+  content: "â–¸ ";
   color: var(--muted);
 }
 
 .settings-card[open] .settings-summary::before {
-  content: "▾ ";
+  content: "â–¾ ";
 }
 
 .settings-card[open] .settings-summary {
@@ -634,6 +634,16 @@ main {
   padding: 0;
   display: grid;
   gap: 10px;
+}
+
+.card-actions {
+  margin-top: 16px;
+}
+
+.menu-link {
+  display: inline-block;
+  text-decoration: none;
+  min-width: 0;
 }
 
 .status-list li {
