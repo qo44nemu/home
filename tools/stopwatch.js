@@ -222,12 +222,22 @@
       state.sessions.slice().reverse().forEach(function (s) {
         var li = document.createElement('li');
         li.className = 'sw-history-item';
-        var left = document.createElement('span');
-        left.textContent = s.date;
-        var right = document.createElement('span');
-        right.className = 'sw-history-detail';
-        right.textContent = formatDuration(s.activeMs) + ' · ' + s.breaks + (s.breaks === 1 ? ' break' : ' breaks') + ' (' + formatDuration(s.breakMs) + ')';
-        li.append(left, right);
+        var date = document.createElement('span');
+        date.className = 'sw-history-date';
+        date.textContent = s.date;
+        var leader = document.createElement('span');
+        leader.className = 'menu-leader';
+        leader.setAttribute('aria-hidden', 'true');
+        var result = document.createElement('span');
+        result.className = 'sw-history-result';
+        var duration = document.createElement('span');
+        duration.className = 'sw-history-duration';
+        duration.textContent = formatDuration(s.activeMs);
+        var detail = document.createElement('span');
+        detail.className = 'sw-history-detail';
+        detail.textContent = s.breaks + (s.breaks === 1 ? ' break' : ' breaks') + ' (' + formatDuration(s.breakMs) + ')';
+        result.append(duration, detail);
+        li.append(date, leader, result);
         frag.append(li);
       });
       historyList.append(frag);
