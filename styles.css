@@ -628,6 +628,66 @@ main {
   font-size: 0.9rem;
 }
 
+/* Tool: Stopwatch */
+.sw-card {
+  padding-top: 32px;
+}
+
+.sw-display {
+  margin: 0 0 8px;
+  font-size: clamp(3rem, 12vw, 4.8rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-today-total {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-history-body {
+  padding: 0 24px 16px;
+}
+
+.sw-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sw-history-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sw-history-detail {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-clear-row {
+  margin-top: 14px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:disabled:hover {
+  filter: none;
+}
+
 .status-list {
   list-style: none;
   margin: 0;

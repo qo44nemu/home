@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A stopwatch with breaks and saved daily progress.">
+  <title>Stopwatch - Home</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-top">
+        <p class="site-mark"><a href="../index.html">home</a></p>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../projects/">Projects</a>
+            <a class="nav-link is-active" href="./" aria-current="page">Tools</a>
+            <a class="nav-link" href="../notes/">Notes</a>
+          </nav>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span id="theme-toggle-label">Dark mode</span>
+          </button>
+        </div>
+      </div>
+      <a class="back-link" href="./">&larr; Back to tools</a>
+      <h1>Stopwatch</h1>
+    </header>
+
+    <main id="content">
+      <section class="section" aria-labelledby="sw-heading">
+        <div class="card timer-card sw-card">
+          <h2 id="sw-heading" class="visually-hidden">Stopwatch</h2>
+          <p class="sw-display" id="sw-display">00:00:00</p>
+          <p class="timer-status" id="sw-status" aria-live="polite">Ready.</p>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="sw-toggle" type="button">Start</button>
+            <button class="btn" id="sw-finish" type="button">Finish &amp; record</button>
+            <button class="btn" id="sw-reset" type="button">Reset current</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sw-today-heading">
+        <div class="section-head">
+          <h2 id="sw-today-heading">Today</h2>
+        </div>
+        <div class="card">
+          <p class="sw-today-total" id="sw-today-total">00:00:00</p>
+          <p class="muted" id="sw-today-meta">0 recorded sessions</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sw-history-heading">
+        <details class="settings-card" id="sw-history">
+          <summary class="settings-summary" id="sw-history-heading">Recorded times</summary>
+          <div class="sw-history-body">
+            <ul class="sw-history-list" id="sw-history-list"></ul>
+            <p class="sw-clear-row"><button class="btn" id="sw-clear" type="button">Clear recorded times</button></p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> &middot; <a href="../index.html">Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-toggle-label');
+      var icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
+
+      function readStored() {
+        try {
+          var stored = localStorage.getItem(key);
+          return (stored === 'dark' || stored === 'light') ? stored : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStored(value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+      }
+
+      function systemTheme() {
+        try {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {
+          return 'light';
+        }
+      }
+
+      function effectiveTheme() {
+        return readStored() || systemTheme();
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        syncButton(theme);
+      }
+
+      function syncButton(theme) {
+        var dark = theme === 'dark';
+        if (btn) {
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        }
+        if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+        if (icon) icon.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+      }
+
+      var stored = readStored();
+      if (stored) root.setAttribute('data-theme', stored);
+      syncButton(effectiveTheme());
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+          writeStored(next);
+          applyTheme(next);
+        });
+      }
+
+      try {
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          var onChange = function () {
+            if (!readStored()) {
+              var next = systemTheme();
+              root.removeAttribute('data-theme');
+              syncButton(next);
+            }
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      } catch (e) { /* ignore */ }
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+    })();
+  </script>
+  <script src="stopwatch.js"></script>
+</body>
+</html>
