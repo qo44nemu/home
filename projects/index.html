@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project pages and experiments (placeholder).">
+  <title>Projects - Home</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-top">
+        <p class="site-mark"><a href="../index.html">home</a></p>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link is-active" href="./" aria-current="page">Projects</a>
+          <a class="nav-link" href="../tools/">Tools</a>
+          <a class="nav-link" href="../notes/">Notes</a>
+        </nav>
+      </div>
+      <a class="back-link" href="../index.html">&larr; Back to home</a>
+      <p class="eyebrow">Section</p>
+      <h1>Projects</h1>
+      <p class="lead">Things I'm building or experimenting with. These are placeholders until real projects are added.</p>
+    </header>
+
+    <main id="content">
+      <section class="section" aria-labelledby="projects-list-heading">
+        <div class="section-head">
+          <h2 id="projects-list-heading">Project list</h2>
+          <p class="muted">Dummy entries &mdash; swap these out when a real project is ready.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Example project</h3>
+            <p class="muted">A short description of what this project is, why it exists, and what problem it solves.</p>
+            <ul class="meta-list">
+              <li><strong>Status:</strong> idea</li>
+              <li><strong>Stack:</strong> TBD</li>
+            </ul>
+          </article>
+
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Another project</h3>
+            <p class="muted">Space for a second project. Each real project can later get its own subpage.</p>
+            <ul class="meta-list">
+              <li><strong>Status:</strong> planned</li>
+              <li><strong>Stack:</strong> TBD</li>
+            </ul>
+          </article>
+
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Future project slot</h3>
+            <p class="muted">Add a card here when something new comes up, or remove this one.</p>
+            <ul class="meta-list">
+              <li><strong>Status:</strong> empty</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> &middot; <a href="../index.html">Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

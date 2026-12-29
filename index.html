@@ -3,43 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A small personal home page.">
+  <meta name="description" content="A small personal hub for projects, tools, and notes.">
   <title>Home</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
     <header class="site-header">
-      <p class="eyebrow">Welcome</p>
+      <div class="header-top">
+        <p class="site-mark">home</p>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link is-active" href="index.html" aria-current="page">Home</a>
+          <a class="nav-link" href="projects/">Projects</a>
+          <a class="nav-link" href="tools/">Tools</a>
+          <a class="nav-link" href="notes/">Notes</a>
+        </nav>
+      </div>
+      <p class="eyebrow">Personal hub</p>
       <h1>Home</h1>
-      <p class="lead">A small, lightweight personal website.</p>
+      <p class="lead">A small, lightweight place to collect projects, tools, and notes. This is a starting point while the real content takes shape.</p>
     </header>
 
-    <main>
-      <section class="card" aria-labelledby="about-heading">
-        <h2 id="about-heading">About</h2>
-        <p>
-          This is a simple static site built with plain HTML and CSS. It is fast to load,
-          easy to host on GitHub Pages, and light enough to run on a Raspberry Pi Zero 2.
-        </p>
+    <main id="content">
+      <section class="section" aria-labelledby="sections-heading">
+        <div class="section-head">
+          <h2 id="sections-heading">Sections</h2>
+          <p class="muted">Dummy content for now &mdash; replace these with real things over time.</p>
+        </div>
+
+        <div class="grid">
+          <a class="card card-link" href="projects/">
+            <p class="card-label">Section</p>
+            <h3 class="card-title">Projects</h3>
+            <p class="muted">Things I'm building or experimenting with. Placeholder for future project pages.</p>
+            <span class="card-cta" aria-hidden="true">Open &rarr;</span>
+          </a>
+
+          <a class="card card-link" href="tools/">
+            <p class="card-label">Section</p>
+            <h3 class="card-title">Tools</h3>
+            <p class="muted">Small useful utilities and "solutions". A good place for standalone tool pages.</p>
+            <span class="card-cta" aria-hidden="true">Open &rarr;</span>
+          </a>
+
+          <a class="card card-link" href="notes/">
+            <p class="card-label">Section</p>
+            <h3 class="card-title">Notes</h3>
+            <p class="muted">Short how-tos, references, and reminders worth keeping around.</p>
+            <span class="card-cta" aria-hidden="true">Open &rarr;</span>
+          </a>
+        </div>
       </section>
 
-      <section class="card" aria-labelledby="links-heading">
-        <h2 id="links-heading">Links</h2>
-        <ul class="links">
-          <li><a href="https://github.com/qo44nemu/home">Source on GitHub</a></li>
-          <!-- Add more links here -->
-        </ul>
+      <section class="section" aria-labelledby="about-heading">
+        <div class="section-head">
+          <h2 id="about-heading">About this site</h2>
+        </div>
+        <div class="card">
+          <p>
+            This site is intentionally simple: plain HTML and CSS, no build step, and no runtime dependencies.
+            It works on GitHub Pages now and can be served as static files on a Raspberry Pi Zero 2 later.
+          </p>
+        </div>
       </section>
 
-      <section class="card" aria-labelledby="notes-heading">
-        <h2 id="notes-heading">Notes</h2>
-        <p class="muted">Edit <code>index.html</code> and <code>styles.css</code> to make this your own.</p>
+      <section class="section" aria-labelledby="status-heading">
+        <div class="section-head">
+          <h2 id="status-heading">Status</h2>
+        </div>
+        <div class="card">
+          <ul class="status-list">
+            <li><span class="status-dot" aria-hidden="true"></span><span><strong>Hub set up.</strong> <span class="muted">Subpages are placeholders for now.</span></span></li>
+            <li><span class="status-dot status-dot--todo" aria-hidden="true"></span><span><strong>Next.</strong> <span class="muted">Replace a dummy page with the first real solution.</span></span></li>
+          </ul>
+        </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>&copy; <span id="year">2026</span></p>
+      <p>&copy; <span id="year">2026</span> &middot; <a href="https://github.com/qo44nemu/home">Source</a></p>
     </footer>
   </div>
 

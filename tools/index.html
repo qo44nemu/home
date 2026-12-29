@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Small tools and utilities (placeholder).">
+  <title>Tools - Home</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-top">
+        <p class="site-mark"><a href="../index.html">home</a></p>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../projects/">Projects</a>
+          <a class="nav-link is-active" href="./" aria-current="page">Tools</a>
+          <a class="nav-link" href="../notes/">Notes</a>
+        </nav>
+      </div>
+      <a class="back-link" href="../index.html">&larr; Back to home</a>
+      <p class="eyebrow">Section</p>
+      <h1>Tools</h1>
+      <p class="lead">Small utilities and "solutions" that are handy to have in one place. This page will become an index of tool subpages.</p>
+    </header>
+
+    <main id="content">
+      <section class="section" aria-labelledby="tools-list-heading">
+        <div class="section-head">
+          <h2 id="tools-list-heading">Tool ideas</h2>
+          <p class="muted">Dummy entries &mdash; replace one of these with your first real tool when ready.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Example tool <span class="tag">dummy</span></h3>
+            <p class="muted">A small single-purpose utility (e.g. a converter, timer, or calculator). Can live at <code>tools/example.html</code>.</p>
+            <ul class="meta-list">
+              <li><strong>Type:</strong> standalone page</li>
+              <li><strong>Status:</strong> idea</li>
+            </ul>
+          </article>
+
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Quick reference <span class="tag">dummy</span></h3>
+            <p class="muted">A compact reference page for something you look up often (commands, measurements, steps).</p>
+            <ul class="meta-list">
+              <li><strong>Type:</strong> static reference</li>
+              <li><strong>Status:</strong> idea</li>
+            </ul>
+          </article>
+
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Checklist / template <span class="tag">dummy</span></h3>
+            <p class="muted">A reusable checklist for a recurring task. Simple, fast, and easy to open on mobile.</p>
+            <ul class="meta-list">
+              <li><strong>Type:</strong> static page</li>
+              <li><strong>Status:</strong> idea</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tools-note-heading">
+        <div class="section-head">
+          <h2 id="tools-note-heading">How to add a real tool</h2>
+        </div>
+        <div class="card">
+          <p>Create a new file like <code>tools/my-tool.html</code>, copy the header from this page, and add a card/link to it here. Keep each tool as its own small page so it gets a direct URL.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> &middot; <a href="../index.html">Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

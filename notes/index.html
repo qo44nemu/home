@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes and references (placeholder).">
+  <title>Notes - Home</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-top">
+        <p class="site-mark"><a href="../index.html">home</a></p>
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="../index.html">Home</a>
+          <a class="nav-link" href="../projects/">Projects</a>
+          <a class="nav-link" href="../tools/">Tools</a>
+          <a class="nav-link is-active" href="./" aria-current="page">Notes</a>
+        </nav>
+      </div>
+      <a class="back-link" href="../index.html">&larr; Back to home</a>
+      <p class="eyebrow">Section</p>
+      <h1>Notes</h1>
+      <p class="lead">Short how-tos, references, and reminders. A place for things worth keeping easy to find.</p>
+    </header>
+
+    <main id="content">
+      <section class="section" aria-labelledby="notes-list-heading">
+        <div class="section-head">
+          <h2 id="notes-list-heading">Note list</h2>
+          <p class="muted">Dummy entries &mdash; replace with real notes when you have something to capture.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Setup note</h3>
+            <p class="muted">A short setup/how-to note (for example: Raspberry Pi setup steps or deployment notes).</p>
+            <p class="muted"><small>Future path: <code>notes/setup-note.html</code></small></p>
+          </article>
+
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Cheat sheet</h3>
+            <p class="muted">Commands or snippets you look up repeatedly. Keep it short and practical.</p>
+            <p class="muted"><small>Future path: <code>notes/cheat-sheet.html</code></small></p>
+          </article>
+
+          <article class="card card-muted">
+            <p class="card-label">Placeholder</p>
+            <h3 class="card-title">Random reminder</h3>
+            <p class="muted">A small note that doesn't fit anywhere else but is useful to keep.</p>
+            <p class="muted"><small>Future path: <code>notes/reminder.html</code></small></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> &middot; <a href="../index.html">Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
