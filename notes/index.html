@@ -8,10 +8,12 @@
   <link rel="stylesheet" href="../styles.css">
   <script>
     (function () {
-      var stored = localStorage.getItem('theme');
-      if (stored === 'dark' || stored === 'light') {
-        document.documentElement.setAttribute('data-theme', stored);
-      }
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) { /* ignore */ }
     })();
   </script>
 </head>
@@ -86,17 +88,34 @@
       var label = document.getElementById('theme-toggle-label');
       var icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
 
-      function storedTheme() {
-        var stored = localStorage.getItem(key);
-        return (stored === 'dark' || stored === 'light') ? stored : null;
+      function readStored() {
+        try {
+          var stored = localStorage.getItem(key);
+          return (stored === 'dark' || stored === 'light') ? stored : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStored(value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
       }
 
       function systemTheme() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {
+          return 'light';
+        }
       }
 
       function effectiveTheme() {
-        return storedTheme() || systemTheme();
+        return readStored() || systemTheme();
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        syncButton(theme);
       }
 
       function syncButton(theme) {
@@ -110,27 +129,32 @@
         if (icon) icon.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
       }
 
-      var stored = storedTheme();
+      var stored = readStored();
       if (stored) root.setAttribute('data-theme', stored);
       syncButton(effectiveTheme());
 
       if (btn) {
         btn.addEventListener('click', function () {
           var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-          localStorage.setItem(key, next);
-          root.setAttribute('data-theme', next);
-          syncButton(next);
+          writeStored(next);
+          applyTheme(next);
         });
       }
 
-      if (window.matchMedia) {
-        var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        var onChange = function () {
-          if (!storedTheme()) syncButton(systemTheme());
-        };
-        if (mq.addEventListener) mq.addEventListener('change', onChange);
-        else if (mq.addListener) mq.addListener(onChange);
-      }
+      try {
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          var onChange = function () {
+            if (!readStored()) {
+              var next = systemTheme();
+              root.removeAttribute('data-theme');
+              syncButton(next);
+            }
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      } catch (e) { /* ignore */ }
 
       var year = document.getElementById('year');
       if (year) year.textContent = new Date().getFullYear();
