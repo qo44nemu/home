@@ -6,6 +6,14 @@
   <meta name="description" content="Project pages and experiments (placeholder).">
   <title>Projects - Home</title>
   <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem('theme');
+      if (stored === 'dark' || stored === 'light') {
+        document.documentElement.setAttribute('data-theme', stored);
+      }
+    })();
+  </script>
 </head>
 <body>
   <div class="page">
@@ -14,12 +22,18 @@
     <header class="site-header">
       <div class="header-top">
         <p class="site-mark"><a href="../index.html">home</a></p>
-        <nav class="site-nav" aria-label="Primary">
-          <a class="nav-link" href="../index.html">Home</a>
-          <a class="nav-link is-active" href="./" aria-current="page">Projects</a>
-          <a class="nav-link" href="../tools/">Tools</a>
-          <a class="nav-link" href="../notes/">Notes</a>
-        </nav>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link is-active" href="./" aria-current="page">Projects</a>
+            <a class="nav-link" href="../tools/">Tools</a>
+            <a class="nav-link" href="../notes/">Notes</a>
+          </nav>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span id="theme-toggle-label">Dark mode</span>
+          </button>
+        </div>
       </div>
       <a class="back-link" href="../index.html">&larr; Back to home</a>
       <p class="eyebrow">Section</p>
@@ -73,7 +87,62 @@
   </div>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    (function () {
+      var key = 'theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-toggle-label');
+      var icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
+
+      function storedTheme() {
+        var stored = localStorage.getItem(key);
+        return (stored === 'dark' || stored === 'light') ? stored : null;
+      }
+
+      function systemTheme() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function effectiveTheme() {
+        return storedTheme() || systemTheme();
+      }
+
+      function syncButton(theme) {
+        var dark = theme === 'dark';
+        if (btn) {
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        }
+        if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+        if (icon) icon.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+      }
+
+      var stored = storedTheme();
+      if (stored) root.setAttribute('data-theme', stored);
+      syncButton(effectiveTheme());
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+          localStorage.setItem(key, next);
+          root.setAttribute('data-theme', next);
+          syncButton(next);
+        });
+      }
+
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onChange = function () {
+          if (!storedTheme()) syncButton(systemTheme());
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+    })();
   </script>
 </body>
 </html>
