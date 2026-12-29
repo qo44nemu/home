@@ -54,8 +54,18 @@
             <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="long">Long break</button>
           </div>
 
-          <p class="timer-mode-label" id="mode-label">Focus</p>
-          <div class="timer-display" id="timer-display" aria-live="off">25:00</div>
+          <button class="timer-ring-btn" id="timer-toggle" type="button" aria-label="Start focus timer">
+            <svg class="timer-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="timer-ring-track" cx="60" cy="60" r="54"></circle>
+              <circle class="timer-ring-progress" id="timer-progress-ring" cx="60" cy="60" r="54"></circle>
+            </svg>
+            <div class="timer-ring-inner">
+              <p class="timer-mode-label" id="mode-label">Focus</p>
+              <div class="timer-display" id="timer-display" aria-live="off">25:00</div>
+              <p class="timer-action" id="timer-action">Start</p>
+            </div>
+          </button>
+
           <p class="timer-status" id="timer-status" aria-live="polite">Ready to focus.</p>
 
           <div class="timer-progress" aria-label="Focus sessions in this cycle">
@@ -67,7 +77,6 @@
           </div>
 
           <div class="timer-controls">
-            <button class="btn btn-primary" id="start-pause" type="button">Start</button>
             <button class="btn btn-secondary" id="reset" type="button">Reset</button>
             <button class="btn btn-secondary" id="skip" type="button">Skip</button>
           </div>

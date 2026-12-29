@@ -345,7 +345,7 @@ main {
 
 .timer-card {
   text-align: center;
-  padding: 28px 24px;
+  padding: 28px 24px 24px;
 }
 
 .mode-tabs {
@@ -353,7 +353,7 @@ main {
   gap: 6px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .mode-tab {
@@ -379,26 +379,99 @@ main {
   font-weight: 600;
 }
 
+.timer-ring-btn {
+  position: relative;
+  display: block;
+  width: min(300px, 78vw);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.timer-ring-btn:hover .timer-ring-progress {
+  filter: brightness(1.05);
+}
+
+.timer-ring-btn:hover .timer-action {
+  color: var(--accent);
+}
+
+.timer-ring-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.timer-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 10;
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.timer-ring-btn.is-running .timer-ring-progress {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 30%, transparent));
+}
+
+.timer-ring-inner {
+  position: absolute;
+  inset: 14%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 50%;
+}
+
 .timer-mode-label {
-  margin: 0 0 6px;
-  font-size: 0.9rem;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
 .timer-display {
-  font-size: clamp(3.4rem, 12vw, 5.6rem);
+  font-size: clamp(2.8rem, 10vw, 4.2rem);
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  margin: 6px 0 12px;
+  margin: 0;
   color: var(--text);
+}
+
+.timer-action {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .timer-status {
   min-height: 1.6em;
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .timer-progress {
@@ -407,7 +480,7 @@ main {
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .progress-dot {
@@ -442,15 +515,18 @@ main {
 
 .btn {
   font: inherit;
-  font-size: 0.95rem;
-  padding: 10px 20px;
+  font-size: 0.9rem;
+  padding: 9px 16px;
   border-radius: 8px;
   border: 1px solid var(--border);
   cursor: pointer;
-  min-width: 96px;
+  min-width: 84px;
+  color: var(--muted);
+  background: transparent;
 }
 
 .btn:hover {
+  color: var(--text);
   border-color: var(--border-strong);
 }
 
@@ -466,8 +542,8 @@ main {
 }
 
 .btn-secondary {
-  color: var(--text);
-  background: var(--surface);
+  color: var(--muted);
+  background: transparent;
 }
 
 .settings-card {

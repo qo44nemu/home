@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
 
   var STORAGE_KEY = 'pomodoro-state-v1';
@@ -8,12 +8,16 @@
   var display = document.getElementById('timer-display');
   var statusEl = document.getElementById('timer-status');
   var modeLabel = document.getElementById('mode-label');
+  var actionLabel = document.getElementById('timer-action');
   var progressText = document.getElementById('progress-text');
+  var progressRing = document.getElementById('timer-progress-ring');
   var dots = Array.prototype.slice.call(document.querySelectorAll('.progress-dot'));
   var modeButtons = Array.prototype.slice.call(document.querySelectorAll('.mode-tab[data-mode]'));
-  var startPauseBtn = document.getElementById('start-pause');
+  var toggleBtn = document.getElementById('timer-toggle');
   var resetBtn = document.getElementById('reset');
   var skipBtn = document.getElementById('skip');
+
+  var ringCircumference = 0;
 
   var inputFocus = document.getElementById('setting-focus');
   var inputShort = document.getElementById('setting-short');
@@ -21,7 +25,7 @@
   var inputAutoStart = document.getElementById('setting-autostart');
   var inputSound = document.getElementById('setting-sound');
 
-  if (!display || !startPauseBtn) return;
+  if (!display || !toggleBtn) return;
 
   var settings = loadSettings();
   var state = loadState();
@@ -125,10 +129,26 @@
     }
   }
 
+  function actionLabelText() {
+    if (state.running) return 'Pause';
+    if (state.remainingSeconds < durationFor(state.mode)) return 'Resume';
+    return 'Start';
+  }
+
   function render() {
     display.textContent = formatTime(state.remainingSeconds);
     modeLabel.textContent = MODE_LABELS[state.mode];
-    startPauseBtn.textContent = state.running ? 'Pause' : 'Start';
+    if (actionLabel) actionLabel.textContent = actionLabelText();
+    if (toggleBtn) {
+      toggleBtn.classList.toggle('is-running', state.running);
+      toggleBtn.setAttribute('aria-label', actionLabelText() + ' ' + MODE_LABELS[state.mode].toLowerCase() + ' timer');
+    }
+
+    if (progressRing && ringCircumference) {
+      var total = durationFor(state.mode);
+      var ratio = total > 0 ? Math.max(0, Math.min(1, state.remainingSeconds / total)) : 0;
+      progressRing.style.strokeDashoffset = String(ringCircumference * (1 - ratio));
+    }
 
     modeButtons.forEach(function (btn) {
       var active = btn.getAttribute('data-mode') === state.mode;
@@ -341,7 +361,7 @@
   }
 
   // Wire controls
-  startPauseBtn.addEventListener('click', function () {
+  toggleBtn.addEventListener('click', function () {
     if (state.running) pauseTimer();
     else startTimer();
   });
@@ -368,6 +388,12 @@
   });
 
   // Init
+  if (progressRing) {
+    var r = Number(progressRing.getAttribute('r')) || 54;
+    ringCircumference = 2 * Math.PI * r;
+    progressRing.style.strokeDasharray = String(ringCircumference);
+    progressRing.style.strokeDashoffset = '0';
+  }
   syncSettingsInputs();
   if (state.running) {
     setStatus(MODE_LABELS[state.mode] + ' running.');
