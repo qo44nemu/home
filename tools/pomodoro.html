@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple Pomodoro timer.">
+  <title>Pomodoro - Home</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') {
+          document.documentElement.setAttribute('data-theme', stored);
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+  <div class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-top">
+        <p class="site-mark"><a href="../index.html">home</a></p>
+        <div class="header-actions">
+          <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link" href="../projects/">Projects</a>
+            <a class="nav-link is-active" href="./" aria-current="page">Tools</a>
+            <a class="nav-link" href="../notes/">Notes</a>
+          </nav>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span id="theme-toggle-label">Dark mode</span>
+          </button>
+        </div>
+      </div>
+      <a class="back-link" href="./">&larr; Back to tools</a>
+      <p class="eyebrow">Tool</p>
+      <h1>Pomodoro</h1>
+      <p class="lead">A simple focus timer. Work in short sessions, take breaks.</p>
+    </header>
+
+    <main id="content">
+      <section class="section" aria-labelledby="timer-heading">
+        <div class="card timer-card">
+          <h2 id="timer-heading" class="visually-hidden">Timer</h2>
+
+          <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+            <button class="mode-tab is-active" type="button" role="tab" aria-selected="true" data-mode="focus">Focus</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="short">Short break</button>
+            <button class="mode-tab" type="button" role="tab" aria-selected="false" data-mode="long">Long break</button>
+          </div>
+
+          <p class="timer-mode-label" id="mode-label">Focus</p>
+          <div class="timer-display" id="timer-display" aria-live="off">25:00</div>
+          <p class="timer-status" id="timer-status" aria-live="polite">Ready to focus.</p>
+
+          <div class="timer-progress" aria-label="Focus sessions in this cycle">
+            <span class="progress-dot is-current" data-dot="0"></span>
+            <span class="progress-dot" data-dot="1"></span>
+            <span class="progress-dot" data-dot="2"></span>
+            <span class="progress-dot" data-dot="3"></span>
+            <span class="progress-text" id="progress-text">Session 1 of 4</span>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="start-pause" type="button">Start</button>
+            <button class="btn btn-secondary" id="reset" type="button">Reset</button>
+            <button class="btn btn-secondary" id="skip" type="button">Skip</button>
+          </div>
+        </div>
+
+        <details class="card settings-card">
+          <summary class="settings-summary">Settings</summary>
+          <div class="settings-grid">
+            <label class="setting">
+              <span class="setting-label">Focus (minutes)</span>
+              <input class="setting-input" id="setting-focus" type="number" min="1" max="120" inputmode="numeric" value="25">
+            </label>
+            <label class="setting">
+              <span class="setting-label">Short break (minutes)</span>
+              <input class="setting-input" id="setting-short" type="number" min="1" max="60" inputmode="numeric" value="5">
+            </label>
+            <label class="setting">
+              <span class="setting-label">Long break (minutes)</span>
+              <input class="setting-input" id="setting-long" type="number" min="1" max="90" inputmode="numeric" value="15">
+            </label>
+          </div>
+          <div class="settings-toggles">
+            <label class="setting-check">
+              <input id="setting-autostart" type="checkbox">
+              <span>Auto-start next session</span>
+            </label>
+            <label class="setting-check">
+              <input id="setting-sound" type="checkbox" checked>
+              <span>Play sound when finished</span>
+            </label>
+          </div>
+          <p class="muted settings-note">Settings are saved on this device. Changing a duration resets the timer if it is not running.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year">2026</span> &middot; <a href="../index.html">Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var key = 'theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var label = document.getElementById('theme-toggle-label');
+      var icon = btn ? btn.querySelector('.theme-toggle-icon') : null;
+
+      function readStored() {
+        try {
+          var stored = localStorage.getItem(key);
+          return (stored === 'dark' || stored === 'light') ? stored : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeStored(value) {
+        try { localStorage.setItem(key, value); } catch (e) { /* ignore */ }
+      }
+
+      function systemTheme() {
+        try {
+          return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        } catch (e) {
+          return 'light';
+        }
+      }
+
+      function effectiveTheme() {
+        return readStored() || systemTheme();
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        syncButton(theme);
+      }
+
+      function syncButton(theme) {
+        var dark = theme === 'dark';
+        if (btn) {
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        }
+        if (label) label.textContent = dark ? 'Light mode' : 'Dark mode';
+        if (icon) icon.textContent = dark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+      }
+
+      var stored = readStored();
+      if (stored) root.setAttribute('data-theme', stored);
+      syncButton(effectiveTheme());
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+          writeStored(next);
+          applyTheme(next);
+        });
+      }
+
+      try {
+        if (window.matchMedia) {
+          var mq = window.matchMedia('(prefers-color-scheme: dark)');
+          var onChange = function () {
+            if (!readStored()) {
+              var next = systemTheme();
+              root.removeAttribute('data-theme');
+              syncButton(next);
+            }
+          };
+          if (mq.addEventListener) mq.addEventListener('change', onChange);
+          else if (mq.addListener) mq.addListener(onChange);
+        }
+      } catch (e) { /* ignore */ }
+
+      var year = document.getElementById('year');
+      if (year) year.textContent = new Date().getFullYear();
+    })();
+  </script>
+  <script src="pomodoro.js"></script>
+</body>
+</html>
