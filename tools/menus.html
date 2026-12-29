@@ -193,10 +193,13 @@
             var name = document.createElement('span');
             name.className = 'menu-item-name';
             name.textContent = item.name;
+            var leader = document.createElement('span');
+            leader.className = 'menu-leader';
+            leader.setAttribute('aria-hidden', 'true');
             var price = document.createElement('span');
             price.className = 'menu-item-price';
             price.textContent = item.price;
-            top.append(name, price);
+            top.append(name, leader, price);
             li.append(top);
             if (item.ingredients) {
               var desc = document.createElement('p');
